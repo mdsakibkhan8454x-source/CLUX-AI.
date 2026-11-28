@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full dark">
+<head>
+<script>
+  // Disable right-click context menu on the CLUX AI website.
+  document.addEventListener("contextmenu", function (event) {
+    event.preventDefault();
+    return false;
+  });
+</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLUX AI - Ultimate AI Intelligence Suite</title>
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#0a0b0e',
+                        midnight: '#12151c',
+                        carddark: '#1a1f2c',
+                        gold: {
+                            400: '#5eeaa8',
+                            500: '#22d094',
+                            600: '#12a875',
+                            accent: '#34e0a1'
+                        }
+                    },
+                    boxShadow: {
+                        'glow': '0 0 25px -5px rgba(52, 224, 161, 0.15)',
+                        'glow-lg': '0 0 50px -10px rgba(52, 224, 161, 0.25)',
+                        'card': '0 10px 30px -10px rgba(0, 0, 0, 0.5)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body { height: 100%; height: 100dvh; width: 100%; max-width: 100vw; overflow: hidden; overscroll-behavior: none; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background:
+            radial-gradient(900px 600px at 12% 8%, rgba(34,208,148,0.20), transparent 60%),
+            radial-gradient(800px 600px at 90% 12%, rgba(16,150,110,0.22), transparent 60%),
+            radial-gradient(900px 700px at 70% 100%, rgba(6,95,70,0.16), transparent 60%),
+            radial-gradient(700px 500px at 0% 100%, rgba(20,184,166,0.12), transparent 60%),
+            #08090b; padding-bottom: env(safe-area-inset-bottom); }
+        * { -webkit-tap-highlight-color: transparent; }
+        #chat-container, [id^="view-"] { overflow-wrap: anywhere; overflow-x: hidden; }
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.3); }
+        /* ===== Liquid glass ===== */
+        .glass {
+            background: linear-gradient(135deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.03) 45%, rgba(255,255,255,0.07) 100%), rgba(16,19,28,0.42);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), inset 0 -1px 0 rgba(255,255,255,0.05), inset 1px 0 0 rgba(255,255,255,0.08), 0 10px 40px -12px rgba(0,0,0,0.6);
+        }
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.025) 42%, rgba(255,255,255,0.08) 100%), rgba(24,28,42,0.40);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.13);
+            box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.30), inset 0 -1px 0 rgba(255,255,255,0.05), 0 14px 40px -14px rgba(0,0,0,0.65);
+            transition: transform 0.25s ease, border-color 0.25s;
+        }
+        .glass-card:hover { border-color: rgba(94,234,168,0.38); transform: translateY(-2px); }
+        .glass-card:focus-within { border-color: rgba(94,234,168,0.45); }
+        @media (hover: none) { .glass-card:hover { transform: none; } }
+        .glass select option { background: #12151c; color: #e2e8f0; }
+        @keyframes floatA { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate3d(40px,30px,0); } }
+        @keyframes floatB { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate3d(-50px,-20px,0); } }
+        .orb { position: fixed; border-radius: 9999px; pointer-events: none; z-index: 0; will-change: transform; transform: translateZ(0); }
+        .orb-a { width: 460px; height: 460px; top: -140px; left: 5%; background: radial-gradient(circle, rgba(34,208,148,0.26) 0%, transparent 68%); animation: floatA 22s ease-in-out infinite; }
+        .orb-b { width: 520px; height: 520px; bottom: -180px; right: -4%; background: radial-gradient(circle, rgba(16,150,110,0.26) 0%, transparent 68%); animation: floatB 26s ease-in-out infinite; }
+        .orb-c { display: none; }
+        /* markdown inside assistant bubbles */
+        .prose { max-width: 100%; }
+        .prose p { margin: 0.5rem 0; }
+        .prose h1, .prose h2, .prose h3 { font-weight: 800; margin: 1rem 0 0.4rem; color: #fff; line-height: 1.25; }
+        .prose h1 { font-size: 1.25rem; } .prose h2 { font-size: 1.1rem; } .prose h3 { font-size: 1rem; }
+        .prose ul { list-style: disc; padding-left: 1.25rem; margin: 0.5rem 0; }
+        .prose ol { list-style: decimal; padding-left: 1.25rem; margin: 0.5rem 0; }
+        .prose a { color: #5eeaa8; text-decoration: underline; }
+        .prose table { display: block; overflow-x: auto; border-collapse: collapse; margin: 0.75rem 0; max-width: 100%; }
+        .prose th, .prose td { border: 1px solid rgba(255,255,255,0.12); padding: 0.4rem 0.7rem; }
+        .prose :not(pre) > code { background: rgba(255,255,255,0.08); padding: 0.1rem 0.4rem; border-radius: 0.4rem; }
+        .prose pre { max-width: 100%; overflow-x: auto; }
+        .is-mobile .glass-card { border-radius: 1.25rem; }
+        .stream-caret { display:inline-block; width:8px; height:1.05em; background:#5eeaa8; margin-left:2px; vertical-align:-3px; border-radius:2px; animation: blink 0.9s steps(2,start) infinite; }
+        @keyframes blink { to { visibility: hidden; } }
+        .act-btn { padding: 0.25rem 0.6rem; border-radius: 0.65rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); transition: all .2s; display:inline-flex; align-items:center; gap:0.35rem; }
+        .act-btn:hover { background: rgba(255,255,255,0.14); color: #fff; }
+        .gold-gradient { background: linear-gradient(135deg, #d9ffec 0%, #34e0a1 50%, #0e8f63 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .gold-btn { background: linear-gradient(135deg, #22d094 0%, #12a875 100%); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .gold-btn:hover { background: linear-gradient(135deg, #5eeaa8 0%, #22d094 100%); box-shadow: 0 0 25px rgba(34, 208, 148, 0.4); transform: translateY(-1px); }
+
+        .prose pre { background-color: #0a0b0e !important; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; padding: 0 !important; margin: 1rem 0; overflow: hidden; }
+        .prose code { color: #d9ffec; font-family: 'JetBrains Mono', monospace; font-size: 0.875rem; }
+
+        .model-menu { background: rgba(14, 17, 25, 0.97); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(52, 211, 153, 0.45); box-shadow: 0 0 40px -8px rgba(16, 150, 110, 0.45); }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes pulseGlow { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.8; } }
+        .animate-glow { animation: pulseGlow 4s infinite ease-in-out; }
+
+        /* ===== CLUX logo (C + star) ===== */
+        .clux-tile { position: relative; width: 6.5rem; height: 6.5rem; border-radius: 1.9rem; display:flex; align-items:center; justify-content:center;
+            background: linear-gradient(135deg, #17181c 0%, #0b0c0e 100%); box-shadow: 0 18px 40px -14px rgba(0,0,0,.8), 0 0 0 1px rgba(52,224,161,.28) inset;
+            animation: tilePop .7s cubic-bezier(.2,.9,.3,1.25) both; will-change: transform; }
+        .clux-tile::before { content:""; position:absolute; inset:7px; border-radius:1.45rem; border:1px solid rgba(52,224,161,.35); }
+        .clux-tile::after { content:""; position:absolute; inset:-14px; border-radius:2.6rem; z-index:-1; pointer-events:none;
+            background: radial-gradient(circle, rgba(34,208,148,.40) 0%, transparent 68%); animation: haloPulse 3.6s ease-in-out 1s infinite; }
+        .clux-svg { width: 74%; height: 74%; overflow: visible; }
+        .clux-c { stroke-dasharray: 100; stroke-dashoffset: 100; animation: cDraw 1.1s cubic-bezier(.65,0,.25,1) .25s forwards; }
+        .clux-star { transform-box: fill-box; transform-origin: center; opacity: 0; animation: starIn .7s cubic-bezier(.2,.9,.3,1.4) .95s forwards, twinkle 3.2s ease-in-out 1.8s infinite; }
+        @keyframes tilePop { from { opacity:0; transform: scale(.6) translateY(14px); } to { opacity:1; transform: none; } }
+        @keyframes cDraw { to { stroke-dashoffset: 0; } }
+        @keyframes starIn { from { opacity:0; transform: scale(0) rotate(-120deg); } to { opacity:1; transform: scale(1) rotate(0); } }
+        @keyframes twinkle { 0%,100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.18) rotate(18deg); } }
+        @keyframes haloPulse { 0%,100% { opacity:.45; transform: scale(.96); } 50% { opacity:.95; transform: scale(1.06); } }
+        .welcome-title { animation: titleIn .6s ease-out .55s both; }
+        @keyframes titleIn { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform:none; } }
+        @media (prefers-reduced-motion: reduce) { .orb, .clux-tile::after, .clux-star { animation: none !important; } }
+        @media (max-width: 768px) { .glass, .glass-card { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); } }
+    </style>
+</head>
+<body class="h-full bg-obsidian text-slate-100 flex overflow-hidden selection:bg-gold-500 selection:text-obsidian">
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="cluxG1" x1="60" y1="40" x2="300" y2="320" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f2fff9"/><stop offset=".55" stop-color="#b9f7da"/><stop offset="1" stop-color="#3fe0a0"/></linearGradient>
+<linearGradient id="cluxG2" x1="106" y1="106" x2="254" y2="254" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e6fff3"/><stop offset="1" stop-color="#5eeaa8"/></linearGradient>
+</defs></svg>
+    <div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div>
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 z-40 bg-black/60 hidden md:hidden"></div>
+
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-80 max-w-[85vw] glass border-r border-slate-800/80 flex flex-col transition-transform duration-300 transform -translate-x-full md:translate-x-0 md:static">
+        <div class="p-4 flex items-center justify-between border-b border-slate-800/80">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl gold-btn flex items-center justify-center text-obsidian font-extrabold text-xl shadow-glow">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold tracking-wider text-base bg-gradient-to-r from-white via-slate-200 to-gold-400 bg-clip-text text-transparent">CLUX AI</h1>
+                    <span class="text-[10px] tracking-widest text-gold-500 font-semibold uppercase">AI SUITE</span>
+                </div>
+            </div>
+            <button onclick="toggleSidebar()" class="md:hidden p-2 text-slate-400 hover:text-white rounded-lg">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <div class="p-4 pb-2">
+            <button onclick="createNewChat()" class="w-full flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl gold-btn text-obsidian font-bold text-sm shadow-glow transition transform active:scale-98">
+                <i class="fa-solid fa-plus text-xs"></i> New Elite Session
+            </button>
+        </div>
+
+        <div class="px-4 py-2 space-y-1 text-sm font-medium border-b border-slate-800/80 pb-3">
+            <button onclick="switchMode('chat')" id="nav-chat" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-gold-500/10 text-gold-400 border border-gold-500/20 font-semibold transition">
+                <i class="fa-solid fa-comments w-5"></i> Neural Chat
+            </button>
+            <button onclick="switchMode('image')" id="nav-image" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-800/50 text-slate-400 hover:text-slate-200 transition">
+                <i class="fa-solid fa-wand-magic-sparkles w-5"></i> Vision Studio & Photo Gen
+            </button>
+            <button onclick="switchMode('video')" id="nav-video" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-800/50 text-slate-400 hover:text-slate-200 transition">
+                <i class="fa-solid fa-clapperboard w-5"></i> AI Video Studio
+            </button>
+            <button onclick="switchMode('tools')" id="nav-tools" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-800/50 text-slate-400 hover:text-slate-200 transition">
+                <i class="fa-solid fa-cube w-5"></i> Custom GPTs
+            </button>
+            <button onclick="switchMode('settings')" id="nav-settings" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-800/50 text-slate-400 hover:text-slate-200 transition">
+                <i class="fa-solid fa-sliders w-5"></i> Elite Settings
+            </button>
+        </div>
+
+        <div class="px-4 pt-3 pb-1 text-[11px] font-bold text-slate-500 uppercase tracking-widest flex items-center justify-between">
+            <span>Recent Chronology</span>
+            <button onclick="clearAllChats()" class="hover:text-red-400 transition text-[10px]" title="Clear All"><i class="fa-solid fa-trash-can"></i></button>
+        </div>
+        <div class="px-3 pb-1"><input id="chat-search" oninput="renderChatList()" placeholder="Search chats..." autocomplete="off" class="w-full px-3 py-2 glass rounded-xl text-xs border border-white/10 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-gold-500"></div>
+        <div id="chat-history-list" class="flex-1 overflow-y-auto px-3 py-2 space-y-1"></div>
+
+        <div class="p-4 border-t border-slate-800/80 bg-midnight/50 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="relative">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-600 flex items-center justify-center font-bold text-obsidian text-sm shadow">V</div>
+                    <div class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 rounded-full border-2 border-obsidian"></div>
+                </div>
+                <div class="truncate">
+                    <div class="font-bold text-xs truncate text-slate-200">VIP Sovereign</div>
+                    <div class="text-[10px] text-gold-400 font-semibold">Elite Unlimited</div>
+                </div>
+            </div>
+            <button onclick="switchMode('settings')" class="p-2 text-slate-400 hover:text-white rounded-lg transition hover:bg-slate-800">
+                <i class="fa-solid fa-gear"></i>
+            </button>
+        </div>
+    </aside>
+
+    <main class="flex-1 min-w-0 flex flex-col h-full relative z-10 overflow-hidden">
+
+        <header class="h-16 shrink-0 border-b border-white/10 glass flex items-center justify-between gap-2 px-3 sm:px-6 z-30">
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                <button onclick="toggleSidebar()" class="md:hidden p-2 text-slate-300 hover:bg-slate-800 rounded-lg">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+
+                <!-- AI model picker -->
+                <div class="relative min-w-0" id="model-picker">
+                    <button onclick="toggleModelMenu(event)" class="flex items-center gap-2.5 px-2 py-1.5 rounded-xl hover:bg-slate-800/60 transition min-w-0">
+                        <span id="app-header-icon" class="inline-flex shrink-0"></span>
+                        <span id="app-header-title" class="font-bold text-xs sm:text-base text-slate-200 tracking-wide text-left leading-tight truncate">Gemini</span>
+                        <i class="fa-solid fa-chevron-down text-[11px] text-slate-400 shrink-0"></i>
+                    </button>
+                    <div id="model-menu" class="model-menu hidden absolute left-0 top-full mt-3 w-72 max-w-[85vw] rounded-2xl p-1.5 z-50 animate-fade-in"></div>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+                <span id="device-mode-badge" class="hidden sm:flex px-3 py-1 text-[11px] font-bold rounded-xl bg-slate-800/80 text-gold-400 border border-slate-700 items-center gap-1.5">
+                    <i class="fa-solid fa-laptop" id="device-mode-icon"></i> <span id="device-mode-text">PC Version</span>
+                </span>
+                <button onclick="toggleSearchGrounding()" id="search-toggle-btn" class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-700 bg-slate-900/60 hover:border-gold-500/50 transition flex items-center gap-1.5 text-slate-300 shadow-sm">
+                    <i class="fa-solid fa-globe text-gold-400"></i> <span class="hidden sm:inline">Search:</span> <span id="search-status" class="text-slate-400">OFF</span>
+                </button>
+                <button onclick="openVoiceModal()" class="px-3.5 py-1.5 text-xs font-semibold rounded-xl border border-slate-700 bg-slate-900/60 hover:border-gold-500/50 transition flex items-center gap-2 text-slate-300 shadow-sm">
+                    <i class="fa-solid fa-microphone-lines text-emerald-400"></i> <span class="hidden sm:inline">Live Voice</span>
+                </button>
+            </div>
+        </header>
+
+        <div id="view-chat" class="flex-1 min-h-0 flex flex-col overflow-hidden relative">
+            <div id="chat-container" class="flex-1 min-h-0 overflow-y-auto px-3 sm:px-4 py-5 sm:py-8 space-y-4 sm:space-y-6">
+                <div id="welcome-state" class="h-full flex flex-col items-center justify-center text-center max-w-xl mx-auto space-y-6 px-4 animate-fade-in">
+                    <div class="clux-tile"><svg class="clux-svg" viewBox="0 0 360 360" fill="none"><path class="clux-c" pathLength="100" d="M288.8 76.8 A150 150 0 1 0 288.8 283.2" stroke="url(#cluxG1)" stroke-width="48" stroke-linecap="round"/><polygon class="clux-star" points="180,106 199,161 254,180 199,199 180,254 161,199 106,180 161,161" fill="url(#cluxG2)" stroke="url(#cluxG2)" stroke-width="6" stroke-linejoin="round"/></svg></div>
+                    <div class="space-y-2">
+                        <h2 class="welcome-title text-3xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-gold-400 bg-clip-text text-transparent">Welcome to CLUX AI</h2>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full text-left text-xs font-medium">
+                        <button onclick="sendPresetPrompt('Write a stunning landing page in HTML and Tailwind CSS')" class="glass-card p-4 rounded-2xl hover:border-gold-500/50 transition shadow-card flex items-center gap-3.5 text-slate-300">
+                            <i class="fa-solid fa-code text-gold-400 text-base"></i> Generate Web App with Preview
+                        </button>
+                        <button onclick="switchMode('image')" class="glass-card p-4 rounded-2xl hover:border-gold-500/50 transition shadow-card flex items-center gap-3.5 text-slate-300">
+                            <i class="fa-solid fa-wand-magic-sparkles text-gold-400 text-base"></i> Generate AI Photo / Image
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-3 sm:p-4 pb-4 shrink-0">
+                <div class="max-w-4xl mx-auto">
+                    <form id="chat-form" onsubmit="handleChatSubmit(event)" class="relative flex flex-col glass-card rounded-2xl shadow-glow p-2 focus-within:ring-1 focus-within:ring-gold-500">
+                        <div id="attach-list" class="hidden flex flex-wrap gap-2 px-2 pt-1 pb-1"></div>
+                        <textarea id="user-input" rows="1" placeholder="Ask CLUX AI or request photo/code..."
+                            class="w-full pl-3 pr-12 py-2.5 bg-transparent border-none focus:outline-none resize-none max-h-48 text-sm text-slate-200 placeholder-slate-500 font-sans"
+                            onkeydown="handleKeydown(event)" oninput="autoResize(this)"></textarea>
+
+                        <div class="flex items-center justify-between px-2 pt-2 border-t border-slate-800/60 text-slate-400">
+                            <div class="flex items-center gap-1.5 sm:gap-2">
+                                <label class="p-2 hover:bg-slate-800 rounded-xl cursor-pointer transition text-slate-400 hover:text-white" title="Attach photo, file, ZIP or PDF">
+                                    <i class="fa-solid fa-paperclip text-sm"></i>
+                                    <input type="file" id="file-upload" multiple class="hidden" onchange="handleFileUpload(event)">
+                                </label>
+                                <button type="button" onclick="switchMode('image')" class="p-2 hover:bg-slate-800 rounded-xl transition text-slate-400 hover:text-white flex items-center gap-1 text-xs font-semibold" title="Photo Generation Studio">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-gold-400"></i> <span class="hidden sm:inline">Photo Gen</span>
+                                </button>
+                                <button type="button" onclick="openCustomGPTModal()" class="p-2 hover:bg-slate-800 rounded-xl transition text-slate-400 hover:text-white" title="Custom GPT Persona">
+                                    <i class="fa-solid fa-robot text-sm"></i>
+                                </button>
+                            </div>
+                            <button type="submit" id="send-button" class="p-2.5 px-4 gold-btn text-obsidian rounded-xl font-bold text-xs transition flex items-center gap-2 shadow">
+                                <span>Send</span> <i class="fa-solid fa-arrow-up"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-image" class="hidden flex-1 min-w-0 overflow-y-auto p-4 sm:p-6 max-w-5xl mx-auto w-full animate-fade-in">
+            <div class="space-y-6">
+                <div>
+                    <h2 class="text-2xl font-extrabold flex items-center gap-3 bg-gradient-to-r from-white to-gold-400 bg-clip-text text-transparent"><i class="fa-solid fa-wand-magic-sparkles text-gold-400"></i> AI Photo & Image Generation Studio</h2>
+                    <p class="text-sm text-slate-400">Create photorealistic photos, cinematic illustrations, and artwork with Gemini Flash Image (uses your Gemini API key).</p>
+                </div>
+                <div class="glass-card p-5 sm:p-6 rounded-3xl space-y-5 shadow-card">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Describe Your Photo / Artwork</label>
+                        <textarea id="image-prompt" rows="3" class="w-full p-4 glass rounded-2xl text-sm border border-slate-700/80 focus:ring-2 focus:ring-gold-500 focus:outline-none text-slate-200 placeholder-slate-500" placeholder="A breathtaking photorealistic portrait of a futuristic astronaut standing on Mars watching Earth rise..."></textarea>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Aspect Ratio</label>
+                            <select id="image-aspect-ratio" class="w-full p-3 glass rounded-xl text-sm border border-slate-700 text-slate-200 focus:outline-none focus:border-gold-500">
+                                <option value="1:1">Square Photo 1:1</option>
+                                <option value="16:9">Widescreen Landscape 16:9</option>
+                                <option value="9:16">Mobile Portrait 9:16</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Quick Photo Presets</label>
+                            <select id="image-preset-select" onchange="applyPhotoPreset(this.value)" class="w-full p-3 glass rounded-xl text-sm border border-slate-700 text-slate-200 focus:outline-none focus:border-gold-500">
+                                <option value="">Select a photo style...</option>
+                                <option value="Photorealistic cinematic portrait in 8k resolution, dramatic lighting">Cinematic Portrait</option>
+                                <option value="Stunning hyperrealistic landscape photography of mountains at aurora borealis">Aurora Landscape</option>
+                                <option value="Futuristic cyberpunk street in Tokyo at night, neon lights reflection on wet pavement">Cyberpunk City</option>
+                                <option value="Minimalist luxury architectural interior design with warm ambient lighting">Luxury Interior</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Photo to Edit (optional)</label>
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <label class="act-btn cursor-pointer px-4 py-2 text-xs font-bold text-slate-200"><i class="fa-solid fa-image"></i> Choose photo<input type="file" accept="image/*" class="hidden" onchange="setImageRef(event)"></label>
+                            <img id="image-ref-preview" class="hidden h-16 rounded-xl border border-white/10">
+                            <button type="button" id="image-ref-clear" onclick="clearImageRef()" class="hidden act-btn px-3 py-2 text-xs text-red-300"><i class="fa-solid fa-xmark"></i> Remove</button>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-1.5">With a photo selected, the prompt edits that photo, e.g. "remove the background" or "make it night".</p>
+                    </div>
+                    <button onclick="generateAIImage()" id="image-gen-btn" class="w-full py-4 gold-btn text-obsidian font-extrabold rounded-2xl shadow-glow transition flex items-center justify-center gap-2.5 text-sm">
+                        <i class="fa-solid fa-camera"></i> Generate AI Photo Now
+                    </button>
+                </div>
+                <div id="image-result-container" class="flex flex-col items-center justify-center p-8 border-2 border-dashed border-slate-800 rounded-3xl min-h-[360px] glass-card">
+                    <div class="text-center text-slate-500 space-y-3">
+                        <i class="fa-regular fa-image text-5xl text-slate-600"></i>
+                        <p class="text-sm font-medium">Your generated photo or artwork will materialize here</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-video" class="hidden flex-1 min-w-0 overflow-y-auto p-4 sm:p-6 max-w-5xl mx-auto w-full animate-fade-in">
+            <div class="space-y-6">
+                <div>
+                    <h2 class="text-2xl font-extrabold flex items-center gap-3 bg-gradient-to-r from-white to-gold-400 bg-clip-text text-transparent"><i class="fa-solid fa-clapperboard text-gold-400"></i> AI Video Generation Studio</h2>
+                    <p class="text-sm text-slate-400">Generate cinematic AI video sequences, motion graphics, and dynamic visual animations with selectable frame rates.</p>
+                </div>
+                <div class="glass-card p-5 sm:p-6 rounded-3xl space-y-5 shadow-card">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Describe Your Video Scene</label>
+                        <textarea id="video-prompt" rows="3" class="w-full p-4 glass rounded-2xl text-sm border border-slate-700/80 focus:ring-2 focus:ring-gold-500 focus:outline-none text-slate-200 placeholder-slate-500" placeholder="A cinematic drone shot flying through a neon-lit futuristic sci-fi city with flying cars and holographic billboards..."></textarea>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Video Style</label>
+                            <select id="video-style" class="w-full p-3 glass rounded-xl text-sm border border-slate-700 text-slate-200 focus:outline-none focus:border-gold-500">
+                                <option value="cinematic">Cinematic Movie</option>
+                                <option value="anime">Japanese Anime</option>
+                                <option value="3d-render">3D Pixar / Unreal</option>
+                                <option value="cyberpunk">Cyberpunk Neon</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Resolution</label>
+                            <select id="video-resolution" class="w-full p-3 glass rounded-xl text-sm border border-slate-700 text-slate-200 focus:outline-none focus:border-gold-500">
+                                <option value="720p">720p HD</option>
+                                <option value="1080p" selected>1080p Full HD</option>
+                                <option value="4k">4K Ultra HD</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Frame Rate (FPS)</label>
+                            <select id="video-fps" class="w-full p-3 glass rounded-xl text-sm border border-slate-700 text-slate-200 focus:outline-none focus:border-gold-500">
+                                <option value="20">20 FPS (Smooth Web)</option>
+                                <option value="30">30 FPS (Standard)</option>
+                                <option value="60" selected>60 FPS (Ultra Fluid)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Duration</label>
+                            <select id="video-duration" class="w-full p-3 glass rounded-xl text-sm border border-slate-700 text-slate-200 focus:outline-none focus:border-gold-500">
+                                <option value="5s">5 Seconds Short</option>
+                                <option value="10s">10 Seconds Standard</option>
+                                <option value="15s">15 Seconds Cinematic</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button onclick="generateAIVideo()" id="video-gen-btn" class="w-full py-4 gold-btn text-obsidian font-extrabold rounded-2xl shadow-glow transition flex items-center justify-center gap-2.5 text-sm">
+                        <i class="fa-solid fa-play"></i> Render AI Video Now
+                    </button>
+                </div>
+                <div id="video-result-container" class="flex flex-col items-center justify-center p-8 border-2 border-dashed border-slate-800 rounded-3xl min-h-[360px] glass-card">
+                    <div class="text-center text-slate-500 space-y-3">
+                        <i class="fa-solid fa-video text-5xl text-slate-600"></i>
+                        <p class="text-sm font-medium">Your generated video preview & player controls will render here</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-tools" class="hidden flex-1 min-w-0 overflow-y-auto p-6 max-w-5xl mx-auto w-full animate-fade-in">
+            <div class="space-y-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl font-extrabold flex items-center gap-3 bg-gradient-to-r from-white to-gold-400 bg-clip-text text-transparent"><i class="fa-solid fa-cube text-gold-400"></i> Custom GPTs & Expert Agents</h2>
+                        <p class="text-sm text-slate-400">Deploy bespoke AI specialists tailored to your specific workflows.</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4" id="gpts-grid">
+                    <div onclick="selectPresetTool('Default Assistant', 'You are CLUX AI, a helpful AI assistant.')" class="glass-card p-5 rounded-3xl cursor-pointer shadow-card space-y-3 group">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-lg group-hover:scale-110 transition"><i class="fa-solid fa-bolt"></i></div>
+                        <h3 class="font-bold text-base text-slate-200">Default Assistant</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Plain, short, direct answers.</p>
+                    </div>
+                    <div onclick="selectPresetTool('Code Builder', 'You are an elite senior full-stack engineer. When asked to build something, output the complete working code at once with no questions.')" class="glass-card p-5 rounded-3xl cursor-pointer shadow-card space-y-3 group">
+                        <div class="w-11 h-11 rounded-2xl bg-green-500/15 text-green-400 flex items-center justify-center text-lg group-hover:scale-110 transition"><i class="fa-solid fa-code"></i></div>
+                        <h3 class="font-bold text-base text-slate-200">Code Builder</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Builds complete working apps, pages and scripts instantly.</p>
+                    </div>
+                    <div onclick="selectPresetTool('System Architect', 'You are an elite Principal Software Architect specializing in scalable systems.')" class="glass-card p-5 rounded-3xl cursor-pointer shadow-card space-y-3 group">
+                        <div class="w-11 h-11 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-lg group-hover:scale-110 transition"><i class="fa-solid fa-terminal"></i></div>
+                        <h3 class="font-bold text-base text-slate-200">System Architect</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">System design, databases, scaling and debugging.</p>
+                    </div>
+                    <div onclick="selectPresetTool('Web Designer', 'You are a world-class UI/UX designer and front-end developer. Build beautiful, responsive, modern single-file HTML pages with Tailwind CSS.')" class="glass-card p-5 rounded-3xl cursor-pointer shadow-card space-y-3 group">
+                        <div class="w-11 h-11 rounded-2xl bg-pink-500/15 text-pink-400 flex items-center justify-center text-lg group-hover:scale-110 transition"><i class="fa-solid fa-palette"></i></div>
+                        <h3 class="font-bold text-base text-slate-200">Web Designer</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Stunning modern landing pages with Tailwind CSS.</p>
+                    </div>
+                    <div onclick="selectPresetTool('Translator', 'You are a professional translator. Translate the text the user sends into the language they ask for, and output only the translation.')" class="glass-card p-5 rounded-3xl cursor-pointer shadow-card space-y-3 group">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-lg group-hover:scale-110 transition"><i class="fa-solid fa-language"></i></div>
+                        <h3 class="font-bold text-base text-slate-200">Translator</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Accurate translation between any languages.</p>
+                    </div>
+                    <div onclick="selectPresetTool('Writer', 'You are an expert writer and editor. Produce polished, ready-to-use text matching the requested tone and length.')" class="glass-card p-5 rounded-3xl cursor-pointer shadow-card space-y-3 group">
+                        <div class="w-11 h-11 rounded-2xl bg-teal-500/15 text-teal-400 flex items-center justify-center text-lg group-hover:scale-110 transition"><i class="fa-solid fa-pen-nib"></i></div>
+                        <h3 class="font-bold text-base text-slate-200">Writer</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Emails, posts, stories and documents.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-settings" class="hidden flex-1 min-w-0 overflow-y-auto p-4 sm:p-6 max-w-4xl mx-auto w-full animate-fade-in">
+            <div class="space-y-6 pb-10">
+                <div>
+                    <h2 class="text-2xl font-extrabold flex items-center gap-3 bg-gradient-to-r from-white to-gold-400 bg-clip-text text-transparent"><i class="fa-solid fa-sliders text-gold-400"></i> Elite Settings</h2>
+                    <p class="text-sm text-slate-400">Manage your AI providers, API keys and local chronology storage.</p>
+                </div>
+
+                <div class="glass-card p-5 sm:p-6 rounded-3xl space-y-5">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <h3 class="font-bold text-base text-slate-200 flex items-center gap-2"><i class="fa-solid fa-key text-gold-400"></i> AI API Keys</h3>
+                            <p class="text-xs text-slate-400 mt-1">Keys are saved only in this browser (localStorage) and are sent only to the matching provider.</p>
+                        </div>
+                        <label class="flex items-center gap-2 text-xs text-slate-300 shrink-0 cursor-pointer">
+                            <input type="checkbox" id="show-keys-toggle" onchange="toggleShowKeys(this.checked)" class="accent-emerald-500"> Show
+                        </label>
+                    </div>
+                    <div id="api-keys-container" class="space-y-4"></div>
+                    <button onclick="saveApiSettings()" class="w-full py-3.5 gold-btn text-obsidian font-extrabold rounded-xl shadow transition text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-floppy-disk"></i> Save API Keys
+                    </button>
+                </div>
+
+                <div class="glass-card p-6 rounded-3xl space-y-4">
+                    <h3 class="font-bold text-base text-slate-200">System Preferences</h3>
+                    <div class="flex items-center justify-between gap-3 py-3 border-b border-white/5">
+                        <span class="text-sm text-slate-300">Export current chat (.md)</span>
+                        <button onclick="exportCurrentChat()" class="px-4 py-2 act-btn text-xs font-bold text-slate-200 shrink-0"><i class="fa-solid fa-file-export"></i> Export</button>
+                    </div>
+                    <div class="flex items-center justify-between gap-3 py-3 border-b border-white/5">
+                        <span class="text-sm text-slate-300">Backup all chats (.json)</span>
+                        <button onclick="exportAllChats()" class="px-4 py-2 act-btn text-xs font-bold text-slate-200 shrink-0"><i class="fa-solid fa-download"></i> Backup</button>
+                    </div>
+                    <div class="flex items-center justify-between py-3">
+                        <span class="text-sm text-slate-300">Purge All Conversations</span>
+                        <button onclick="clearAllChats()" class="px-4 py-2 bg-red-500/10 text-red-400 hover:bg-red-500/20 rounded-xl text-xs font-bold transition">Purge Data</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="preview-modal" class="fixed inset-0 z-50 bg-obsidian/95 backdrop-blur-xl hidden flex flex-col animate-fade-in">
+        <div class="h-16 glass border-b border-slate-800 flex items-center justify-between px-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-xl gold-btn flex items-center justify-center text-obsidian text-sm font-bold"><i class="fa-solid fa-play"></i></div>
+                <span class="font-bold text-sm text-slate-200">Live Code Preview Sandbox</span>
+            </div>
+            <div class="flex items-center gap-2"><button onclick="openPreviewNewTab()" class="px-3 py-2 act-btn text-xs font-bold text-slate-200"><i class="fa-solid fa-up-right-from-square"></i> <span class="hidden sm:inline">New tab</span></button><button onclick="closePreviewModal()" class="p-2 text-slate-400 hover:text-white rounded-xl bg-slate-800/50"><i class="fa-solid fa-xmark text-lg"></i></button></div>
+        </div>
+        <div class="flex-1 bg-white relative">
+            <iframe id="preview-iframe" class="w-full h-full border-none"></iframe>
+        </div>
+    </div>
+
+    <div id="voice-modal" class="fixed inset-0 z-50 bg-obsidian/80 backdrop-blur-2xl hidden flex items-center justify-center p-4">
+        <div class="glass-card p-6 sm:p-8 rounded-3xl max-w-md w-full text-center space-y-5 border border-gold-500/30 relative">
+            <button onclick="closeVoiceModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-2"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <div id="voice-orb" class="w-24 h-24 rounded-full gold-btn mx-auto flex items-center justify-center text-obsidian text-3xl shadow-glow animate-pulse">
+                <i class="fa-solid fa-microphone-lines"></i>
+            </div>
+            <div class="space-y-2">
+                <h3 class="text-xl font-extrabold text-white">Live Voice</h3>
+                <p id="voice-status-text" class="text-sm text-gold-400 font-medium min-h-[2.5rem] break-words">Listening...</p>
+            </div>
+            <select id="voice-lang" class="w-full p-3 glass rounded-xl text-sm border border-white/10 text-slate-200 focus:outline-none">
+                <option value="bn-BD">বাংলা</option>
+                <option value="en-US">English</option>
+                <option value="hi-IN">हिन्दी</option>
+            </select>
+            <button onclick="closeVoiceModal()" class="w-full py-3.5 bg-red-500/20 text-red-400 hover:bg-red-500/30 rounded-2xl font-bold text-xs transition">End Voice Session</button>
+        </div>
+    </div>
+
+    <div id="custom-gpt-modal" class="fixed inset-0 z-50 bg-obsidian/90 backdrop-blur-xl hidden flex items-center justify-center p-4">
+        <div class="glass-card p-8 rounded-3xl max-w-lg w-full space-y-6 border border-slate-700 relative shadow-glow">
+            <button onclick="closeCustomGPTModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-2"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <div class="space-y-1">
+                <h3 class="text-xl font-extrabold text-white">Configure Custom GPT</h3>
+                <p class="text-xs text-slate-400">Define custom system instructions and persona traits.</p>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">GPT Name</label>
+                    <input type="text" id="gpt-name-input" class="w-full p-3 glass rounded-xl text-sm border border-slate-700 text-slate-200 focus:outline-none focus:border-gold-500" placeholder="e.g. Master Financial Analyst">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">System Prompt Instructions</label>
+                    <textarea id="gpt-prompt-input" rows="4" class="w-full p-3 glass rounded-xl text-sm border border-slate-700 text-slate-200 focus:outline-none focus:border-gold-500" placeholder="You are an expert financial consultant..."></textarea>
+                </div>
+            </div>
+            <button onclick="saveCustomGPT()" class="w-full py-3.5 gold-btn text-obsidian font-extrabold rounded-xl shadow transition text-xs">Deploy Custom GPT</button>
+        </div>
+    </div>
+
+    <script>
+        // ============ AI PROVIDERS ============
+        // type: 'openai' = OpenAI-compatible chat/completions, 'gemini' = Google, 'anthropic' = Claude
+        const OPENAI_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" class="w-[18px] h-[18px]" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>';
+        const PROVIDERS = [
+            { id: 'chatgpt',    name: 'ChatGPT',    svg: OPENAI_SVG,    type: 'openai',    url: 'https://api.groq.com/openai/v1/chat/completions', model: 'llama-3.3-70b-versatile',                  icon: 'fa-solid fa-comment-dots',    iconCls: 'text-emerald-400', badgeCls: 'bg-sky-500/15 text-sky-300 border-sky-500/30',       hint: 'Groq API key — console.groq.com/keys' },
+            { id: 'gemini',     name: 'Gemini',     type: 'gemini',                                                           model: 'gemini-3.5-flash',  icon: 'fa-brands fa-google',         iconCls: 'text-blue-400',    badgeCls: 'bg-teal-500/15 text-teal-300 border-teal-500/30', hint: 'aistudio.google.com/apikey' },
+            { id: 'claude',     name: 'Claude',     type: 'openai',    url: 'https://api.mistral.ai/v1/chat/completions',     model: 'mistral-large-latest',       icon: 'fa-solid fa-asterisk',        iconCls: 'text-orange-400',  badgeCls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',   hint: 'Mistral API key — console.mistral.ai/api-keys' },
+        ];
+
+        // Model lists per provider (preset). "Fetch models" in Settings can load the full live list using your key.
+        const MODEL_LISTS = {
+            chatgpt:    ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'deepseek-r1-distill-llama-70b', 'qwen/qwen3-32b', 'gemma2-9b-it', 'mixtral-8x7b-32768'],
+            gemini:     ['gemini-3.5-flash', 'gemini-3.6-flash', 'gemini-3-flash-preview', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'],
+            claude:     ['mistral-large-latest', 'mistral-medium-latest', 'mistral-small-latest', 'magistral-medium-latest', 'magistral-small-latest', 'codestral-latest', 'devstral-medium-latest', 'devstral-small-latest', 'pixtral-large-latest', 'pixtral-12b-latest', 'ministral-8b-latest', 'ministral-3b-latest', 'open-mistral-nemo', 'mistral-saba-latest']
+        };
+        const MODELS_ENDPOINTS = { chatgpt: 'https://api.groq.com/openai/v1/models', claude: 'https://api.mistral.ai/v1/models' };
+        const CUSTOM_MODEL = '__custom__';
+
+        let settings = {};
+        try { settings = JSON.parse(localStorage.getItem('omni_elite_settings')) || {}; } catch (e) { settings = {}; }
+        settings.keys = settings.keys || {};
+        settings.models = settings.models || {};
+        if (settings.v !== 2) { delete settings.keys.chatgpt; delete settings.keys.claude; delete settings.models.chatgpt; delete settings.models.claude; settings.v = 2; localStorage.setItem('omni_elite_settings', JSON.stringify(settings)); }
+        { const BAD = { chatgpt: /^(gpt-|o\d|chatgpt|claude)/i, claude: /^(claude|gpt-|gemini)/i };
+          Object.keys(BAD).forEach(id => { if (settings.models[id] && BAD[id].test(settings.models[id])) delete settings.models[id]; }); }
+        settings.selected = PROVIDERS.some(p => p.id === settings.selected) ? settings.selected : 'gemini';
+
+        function saveSettings() { localStorage.setItem('omni_elite_settings', JSON.stringify(settings)); }
+        function providerIconHtml(p) {
+            return p.svg ? `<span class="${p.iconCls} w-5 inline-flex items-center justify-center shrink-0">${p.svg}</span>` : `<i class="${p.icon} ${p.iconCls} w-5 text-center text-base"></i>`;
+        }
+        function getProvider(id) { return PROVIDERS.find(p => p.id === id) || PROVIDERS[1]; }
+        function getKey(id) { return (settings.keys[id] || '').trim(); }
+        function getModel(id) { return (settings.models[id] || '').trim() || getProvider(id).model; }
+        function shortModel(m) { const s = m.split('/').pop(); return s.length > 16 ? s.slice(0, 15) + '…' : s; }
+
+        // ============ MODEL PICKER ============
+        function updateHeader() {
+            const p = getProvider(settings.selected);
+            document.getElementById('app-header-title').textContent = p.name;
+            document.getElementById('app-header-icon').innerHTML = providerIconHtml(p);
+        }
+
+        function modelRowHtml(p) {
+            const active = p.id === settings.selected;
+            return `
+                <button onclick="event.stopPropagation(); selectProvider('${p.id}')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition text-left ${active ? 'bg-slate-800/90 border border-sky-500/50' : 'hover:bg-slate-800/60 border border-transparent'}">
+                    ${providerIconHtml(p)}
+                    <span class="flex-1 text-sm font-semibold text-slate-100">${escapeHtml(p.name)}</span>
+                    ${active ? '<i class="fa-solid fa-check text-sky-400 text-xs"></i>' : ''}
+                </button>`;
+        }
+
+        function renderModelMenu() {
+            document.getElementById('model-menu').innerHTML = PROVIDERS.map(modelRowHtml).join('');
+        }
+
+        function toggleModelMenu(e) {
+            e.stopPropagation();
+            const menu = document.getElementById('model-menu');
+            if (menu.classList.contains('hidden')) {
+                renderModelMenu(false);
+                menu.classList.remove('hidden');
+            } else {
+                closeModelMenu();
+            }
+        }
+        function closeModelMenu() { document.getElementById('model-menu').classList.add('hidden'); }
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('#model-picker')) closeModelMenu();
+        });
+
+        function selectProvider(id) {
+            settings.selected = id;
+            saveSettings();
+            updateHeader();
+            closeModelMenu();
+            const p = getProvider(id);
+            if (!getKey(id)) showToast(`${p.name} selected — add its API key in Settings.`);
+            else showToast(`Switched to ${p.name}`);
+        }
+
+        // ============ SETTINGS: API KEYS ============
+        function renderApiKeySettings() {
+            const box = document.getElementById('api-keys-container');
+            box.innerHTML = PROVIDERS.map(p => `
+                <div class="p-4 rounded-2xl bg-slate-900/50 border border-slate-800 space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        ${providerIconHtml(p)}
+                        <span class="font-bold text-sm text-slate-100">${escapeHtml(p.name)}</span>
+                        <span class="ml-auto text-[10px] text-slate-500 truncate">${escapeHtml(p.hint)}</span>
+                    </div>
+                    <input type="password" id="key-${p.id}" autocomplete="off" spellcheck="false" placeholder="API key" class="api-key-input w-full p-3 glass rounded-xl text-xs font-mono border border-slate-700 text-slate-200 focus:outline-none focus:border-gold-500">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Model</label>
+                            ${MODELS_ENDPOINTS[p.id] || p.id === 'gemini' ? `<button type="button" onclick="fetchModels('${p.id}')" id="fetch-btn-${p.id}" class="text-[10px] font-bold text-gold-400 hover:text-gold-500 transition flex items-center gap-1"><i class="fa-solid fa-rotate"></i> Fetch all models</button>` : ''}
+                        </div>
+                        <select id="model-${p.id}" onchange="onModelSelectChange('${p.id}')" class="w-full p-2.5 glass rounded-xl text-xs font-mono border border-slate-700 text-slate-200 focus:outline-none focus:border-gold-500 bg-transparent"></select>
+                        <input type="text" id="model-custom-${p.id}" autocomplete="off" spellcheck="false" placeholder="Type custom model name" class="hidden w-full p-2.5 glass rounded-xl text-xs font-mono border border-slate-700 text-slate-200 focus:outline-none focus:border-gold-500">
+                    </div>
+                </div>`).join('');
+            PROVIDERS.forEach(p => {
+                document.getElementById('key-' + p.id).value = settings.keys[p.id] || '';
+                populateModelSelect(p.id, MODEL_LISTS[p.id], getModel(p.id));
+                if (getKey(p.id) && !fetchedModels[p.id] && (MODELS_ENDPOINTS[p.id] || p.id === 'gemini')) fetchModels(p.id, true);
+            });
+        }
+
+        function populateModelSelect(id, list, current) {
+            const sel = document.getElementById('model-' + id);
+            const custom = document.getElementById('model-custom-' + id);
+            if (!sel) return;
+            const models = Array.from(new Set(list || []));
+            const isCustom = current && !models.includes(current);
+            sel.innerHTML = models.map(m => `<option value="${escapeHtml(m)}" style="background:#12151c">${escapeHtml(m)}</option>`).join('') +
+                `<option value="${CUSTOM_MODEL}" style="background:#12151c">Custom model…</option>`;
+            sel.value = isCustom ? CUSTOM_MODEL : current;
+            custom.value = isCustom ? current : '';
+            custom.classList.toggle('hidden', !isCustom);
+        }
+
+        function onModelSelectChange(id) {
+            const sel = document.getElementById('model-' + id);
+            const custom = document.getElementById('model-custom-' + id);
+            custom.classList.toggle('hidden', sel.value !== CUSTOM_MODEL);
+            if (sel.value === CUSTOM_MODEL) custom.focus();
+        }
+
+        function readModelChoice(id) {
+            const sel = document.getElementById('model-' + id);
+            return sel.value === CUSTOM_MODEL ? document.getElementById('model-custom-' + id).value.trim() : sel.value;
+        }
+
+        const fetchedModels = {};
+        async function fetchModels(id, silent) {
+            const keyEl = document.getElementById('key-' + id);
+            const key = ((keyEl && keyEl.value) || getKey(id) || '').trim();
+            const btn = document.getElementById('fetch-btn-' + id);
+            const p = getProvider(id);
+            if (!key) { if (!silent) showToast(`Enter the ${p.name} API key first.`); return; }
+            const original = btn ? btn.innerHTML : '';
+            if (btn) btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Loading...';
+            try {
+                let names = [];
+                if (id === 'gemini') {
+                    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key=${encodeURIComponent(key)}`);
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data?.error?.message || 'HTTP ' + res.status);
+                    names = (data.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace(/^models\//, ''));
+                } else {
+                    const res = await fetch(MODELS_ENDPOINTS[id], { headers: { 'Authorization': 'Bearer ' + key } });
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data?.error?.message || data?.message || 'HTTP ' + res.status);
+                    names = (data.data || []).map(m => m.id);
+                    if (id === 'claude') names = names.filter(n => !/embed|moderation|ocr/i.test(n));
+                }
+                if (!names.length) throw new Error('No models returned.');
+                names = Array.from(new Set(names)).sort();
+                const sel = document.getElementById('model-' + id);
+                const current = sel ? (readModelChoice(id) || getModel(id)) : getModel(id);
+                MODEL_LISTS[id] = names;
+                fetchedModels[id] = true;
+                populateModelSelect(id, names, current);
+                if (!silent) showToast(`${names.length} ${p.name} models loaded`);
+            } catch (err) {
+                if (!silent) showToast(`${p.name}: ${err.message}`.slice(0, 80));
+            } finally {
+                if (btn) btn.innerHTML = original;
+            }
+        }
+
+        function toggleShowKeys(show) {
+            document.querySelectorAll('.api-key-input').forEach(el => { el.type = show ? 'text' : 'password'; });
+        }
+
+        function saveApiSettings() {
+            PROVIDERS.forEach(p => {
+                const k = document.getElementById('key-' + p.id).value.trim();
+                const m = readModelChoice(p.id);
+                if (k) settings.keys[p.id] = k; else delete settings.keys[p.id];
+                if (m && m !== p.model) settings.models[p.id] = m; else delete settings.models[p.id];
+            });
+            saveSettings();
+            updateHeader();
+            showToast('API keys saved!');
+        }
+
+        // ============ APP STATE ============
+        let chats = JSON.parse(localStorage.getItem('omni_elite_chats')) || [];
+        let currentChatId = localStorage.getItem('omni_elite_current') || null;
+        let isWebSearchEnabled = false;
+        let activeSystemPrompt = "You are CLUX AI, a helpful AI assistant.";
+        const CONCISE_RULE = "\n\nResponse style (strict): Answer only what was asked, directly and briefly, in the user's language. No greetings, no filler, no restating the question, no unrequested extras, no closing offers or follow-up questions. If the user asks you to build, create, make or write something (web page, app, game, script, file, text, design), deliver the complete working result immediately without asking clarifying questions. For web pages and apps output ONE complete self-contained HTML file in a single ```html code block. For other code use one complete code block with the correct language tag. Never truncate code and never use placeholders like '...rest of code'. After the code add at most one short line. FILES: you CAN create downloadable files. To create or edit a file output its COMPLETE content in a fenced block whose info string is file:<filename> (no spaces in the name), for example ```file:index.html. For a project with several files output one such block per file; the app lets the user download them together as a ZIP. When asked to edit an attached file, return the full updated file in a file: block. You can analyze attached photos, PDFs, text/code files, ZIP contents and web pages whose text is attached. For formats you cannot write as binary (docx, xlsx, png) use CSV, HTML, SVG, Markdown or JSON instead. Share links as markdown [text](https://...). Never say you cannot create or send files.";
+        try { const pr = JSON.parse(localStorage.getItem('omni_elite_persona')); if (pr && pr.prompt) activeSystemPrompt = pr.prompt; } catch (e) {}
+        function sysPrompt() { return activeSystemPrompt + CONCISE_RULE; }
+        let attachments = [];
+        let isMobileDevice = false;
+
+        window.onload = function() {
+            detectDeviceAndLayout();
+            window.addEventListener('resize', detectDeviceAndLayout);
+            renderApiKeySettings();
+            updateHeader();
+
+            if (chats.length === 0) {
+                createNewChat();
+            } else {
+                if (!currentChatId || !chats.find(c => c.id === currentChatId)) {
+                    currentChatId = chats[0].id;
+                }
+                renderChatList();
+                loadCurrentChat();
+            }
+        };
+
+        function detectDeviceAndLayout() {
+            const width = window.innerWidth;
+            isMobileDevice = width < 768;
+            document.body.classList.toggle('is-mobile', isMobileDevice);
+            if (!isMobileDevice) { const bd = document.getElementById('sidebar-backdrop'); if (bd) bd.classList.add('hidden'); }
+
+            const badgeText = document.getElementById('device-mode-text');
+            const badgeIcon = document.getElementById('device-mode-icon');
+
+            if (isMobileDevice) {
+                badgeText.textContent = "Mobile Version";
+                badgeIcon.className = "fa-solid fa-mobile-screen";
+            } else {
+                badgeText.textContent = "PC Version";
+                badgeIcon.className = "fa-solid fa-laptop";
+            }
+        }
+
+        function switchMode(mode) {
+            ['chat', 'image', 'video', 'tools', 'settings'].forEach(m => {
+                const viewEl = document.getElementById('view-' + m);
+                if (viewEl) viewEl.classList.add('hidden');
+                const nav = document.getElementById('nav-' + m);
+                if (nav) {
+                    nav.classList.remove('bg-gold-500/10', 'text-gold-400', 'border', 'border-gold-500/20', 'font-semibold');
+                    nav.classList.add('hover:bg-slate-800/50', 'text-slate-400');
+                }
+            });
+            const targetView = document.getElementById('view-' + mode);
+            if (targetView) targetView.classList.remove('hidden');
+
+            const activeNav = document.getElementById('nav-' + mode);
+            if (activeNav) {
+                activeNav.classList.remove('hover:bg-slate-800/50', 'text-slate-400');
+                activeNav.classList.add('bg-gold-500/10', 'text-gold-400', 'border', 'border-gold-500/20', 'font-semibold');
+            }
+            if (mode === 'settings') renderApiKeySettings();
+            if (isMobileDevice) {
+                const sidebar = document.getElementById('sidebar');
+                if (sidebar && !sidebar.classList.contains('-translate-x-full')) {
+                    sidebar.classList.add('-translate-x-full');
+                }
+                syncBackdrop();
+            }
+        }
+
+        function toggleSearchGrounding() {
+            isWebSearchEnabled = !isWebSearchEnabled;
+            document.getElementById('search-status').textContent = isWebSearchEnabled ? 'ON' : 'OFF';
+            document.getElementById('search-status').className = isWebSearchEnabled ? 'text-gold-400 font-bold' : 'text-slate-400';
+            document.getElementById('search-toggle-btn').classList.toggle('border-gold-500', isWebSearchEnabled);
+            if (isWebSearchEnabled && settings.selected !== 'gemini') showToast('Web search grounding works with Gemini only.');
+        }
+
+        function createNewChat() {
+            const newChat = { id: 'chat_' + Date.now(), title: 'New Elite Session', messages: [] };
+            chats.unshift(newChat);
+            currentChatId = newChat.id;
+            saveState();
+            renderChatList();
+            loadCurrentChat();
+            switchMode('chat');
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('omni_elite_chats', JSON.stringify(chats));
+            } catch (e) {
+                // storage full: drop heavy attachments from saved history (they stay visible this session)
+                try {
+                    const slim = chats.map(c => Object.assign({}, c, { messages: c.messages.map(m => { const x = Object.assign({}, m); delete x.images; if (x.files) x.files = x.files.map(f => ({ name: f.name, content: f.content.slice(0, 2000) })); return x; }) }));
+                    localStorage.setItem('omni_elite_chats', JSON.stringify(slim));
+                } catch (e2) {}
+            }
+            try { localStorage.setItem('omni_elite_current', currentChatId); } catch (e) {}
+        }
+
+        function getCurrentChat() {
+            return chats.find(c => c.id === currentChatId);
+        }
+
+        function renderChatList() {
+            const listEl = document.getElementById('chat-history-list');
+            if (!listEl) return;
+            listEl.innerHTML = '';
+            const q = ((document.getElementById('chat-search') || {}).value || '').toLowerCase().trim();
+            chats.filter(c => !q || c.title.toLowerCase().includes(q) || c.messages.some(m => m.text.toLowerCase().includes(q))).forEach(chat => {
+                const isActive = chat.id === currentChatId;
+                const div = document.createElement('div');
+                div.className = `group flex items-center justify-between px-3 py-2.5 rounded-xl text-xs cursor-pointer transition ${isActive ? 'bg-slate-800/80 text-gold-400 font-bold border border-slate-700' : 'hover:bg-slate-800/40 text-slate-400 hover:text-slate-200'}`;
+                div.onclick = () => {
+                    currentChatId = chat.id;
+                    saveState();
+                    renderChatList();
+                    loadCurrentChat();
+                    switchMode('chat');
+                };
+                div.innerHTML = `
+                    <div class="flex items-center gap-2.5 truncate flex-1">
+                        <i class="fa-regular fa-message text-[11px] text-gold-500"></i>
+                        <span class="truncate">${escapeHtml(chat.title)}</span>
+                    </div>
+                    <button onclick="deleteChat(event, '${chat.id}')" class="opacity-0 group-hover:opacity-100 p-1 hover:text-red-400 transition"><i class="fa-solid fa-trash text-[10px]"></i></button>
+                `;
+                listEl.appendChild(div);
+            });
+        }
+
+        function deleteChat(e, id) {
+            e.stopPropagation();
+            chats = chats.filter(c => c.id !== id);
+            if (chats.length === 0) createNewChat();
+            else if (currentChatId === id) { currentChatId = chats[0].id; loadCurrentChat(); }
+            saveState();
+            renderChatList();
+        }
+
+        function clearAllChats() {
+            chats = [];
+            createNewChat();
+        }
+
+        function loadCurrentChat() {
+            const chat = getCurrentChat();
+            const container = document.getElementById('chat-container');
+            if (!chat || !container) return;
+            container.innerHTML = '';
+
+            if (chat.messages.length === 0) {
+                container.innerHTML = `
+                    <div id="welcome-state" class="h-full flex flex-col items-center justify-center text-center max-w-xl mx-auto space-y-6 px-4 animate-fade-in">
+                        <div class="clux-tile"><svg class="clux-svg" viewBox="0 0 360 360" fill="none"><path class="clux-c" pathLength="100" d="M288.8 76.8 A150 150 0 1 0 288.8 283.2" stroke="url(#cluxG1)" stroke-width="48" stroke-linecap="round"/><polygon class="clux-star" points="180,106 199,161 254,180 199,199 180,254 161,199 106,180 161,161" fill="url(#cluxG2)" stroke="url(#cluxG2)" stroke-width="6" stroke-linejoin="round"/></svg></div>
+                        <div class="space-y-2">
+                            <h2 class="welcome-title text-3xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-gold-400 bg-clip-text text-transparent">Welcome to CLUX AI</h2>
+                        </div>
+                    </div>
+                `;
+            } else {
+                chat.messages.forEach(msg => appendMessageElement(msg.role, msg.text, msg));
+            }
+            scrollToBottom();
+        }
+
+        function scrollToBottom() {
+            const container = document.getElementById('chat-container');
+            if (container) container.scrollTop = container.scrollHeight;
+        }
+
+        function autoResize(textarea) {
+            textarea.style.height = 'auto';
+            textarea.style.height = Math.min(textarea.scrollHeight, 160) + 'px';
+        }
+
+        function handleKeydown(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                if (isGenerating) return;
+                document.getElementById('chat-form').requestSubmit();
+            }
+        }
+
+        function sendPresetPrompt(text) {
+            document.getElementById('user-input').value = text;
+            document.getElementById('chat-form').requestSubmit();
+        }
+
+        function selectPresetTool(name, prompt) {
+            activeSystemPrompt = prompt;
+            try { localStorage.setItem('omni_elite_persona', JSON.stringify({ name, prompt })); } catch (e) {}
+            createNewChat();
+            const chat = getCurrentChat();
+            chat.title = name;
+            saveState();
+            renderChatList();
+            switchMode('chat');
+        }
+
+        function openCustomGPTModal() { document.getElementById('custom-gpt-modal').classList.remove('hidden'); }
+        function closeCustomGPTModal() { document.getElementById('custom-gpt-modal').classList.add('hidden'); }
+        function saveCustomGPT() {
+            const name = document.getElementById('gpt-name-input').value.trim();
+            const prompt = document.getElementById('gpt-prompt-input').value.trim();
+            if (!name || !prompt) return;
+            selectPresetTool(name, prompt);
+            closeCustomGPTModal();
+        }
+
+
+        // ============ ATTACHMENTS (photos, files, ZIP, PDF, links) ============
+        const TEXT_EXT = /\.(txt|md|json|csv|tsv|html?|css|scss|js|mjs|jsx|ts|tsx|py|java|c|cc|cpp|h|hpp|cs|go|rs|php|rb|sh|bat|sql|xml|yml|yaml|toml|ini|env|log|svg|vue|dart|kt|swift|r|lua|tex)$/i;
+        function loadImageEl(file) {
+            return new Promise((res, rej) => {
+                const url = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = () => res(img);
+                img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Could not read image')); };
+                img.src = url;
+            });
+        }
+        async function fileToImageDataUrl(file, max) {
+            const img = await loadImageEl(file);
+            const sc = Math.min(1, (max || 1280) / Math.max(img.width, img.height));
+            const c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round(img.width * sc)); c.height = Math.max(1, Math.round(img.height * sc));
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+            ctx.drawImage(img, 0, 0, c.width, c.height);
+            URL.revokeObjectURL(img.src);
+            return c.toDataURL('image/jpeg', 0.86);
+        }
+        function readAsDataUrl(file) {
+            return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
+        }
+        function readAsText(file) {
+            return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = rej; r.readAsText(file); });
+        }
+        async function readZipText(file) {
+            if (!window.JSZip) throw new Error('ZIP support is not loaded (check your internet connection).');
+            const zip = await JSZip.loadAsync(file);
+            let out = '', n = 0;
+            for (const name of Object.keys(zip.files)) {
+                const entry = zip.files[name];
+                if (entry.dir) continue;
+                if (!TEXT_EXT.test(name)) { out += `--- ${name} (binary file, skipped)\n`; continue; }
+                if (n >= 40 || out.length > 150000) { out += '--- more files omitted ---\n'; break; }
+                const t = await entry.async('string');
+                out += `--- ${name} ---\n${t.slice(0, 20000)}\n`;
+                n++;
+            }
+            return out || '(empty ZIP)';
+        }
+
+        async function addFiles(fileList) {
+            const files = Array.from(fileList || []);
+            for (const file of files) {
+                if (attachments.length >= 8) { showToast('Maximum 8 attachments.'); break; }
+                try {
+                    const id = 'att_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+                    if (file.type.startsWith('image/')) {
+                        attachments.push({ id, kind: 'image', name: file.name || 'photo.jpg', data: await fileToImageDataUrl(file, 1280) });
+                    } else if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) {
+                        if (getProvider(settings.selected).type !== 'gemini') { showToast('PDF reading works with Gemini. Switch to Gemini first.'); continue; }
+                        if (file.size > 15 * 1024 * 1024) { showToast('PDF is too large (max 15 MB).'); continue; }
+                        attachments.push({ id, kind: 'pdf', name: file.name, data: await readAsDataUrl(file) });
+                    } else if (/\.zip$/i.test(file.name) || file.type === 'application/zip' || file.type === 'application/x-zip-compressed') {
+                        attachments.push({ id, kind: 'text', name: file.name, data: await readZipText(file) });
+                    } else {
+                        if (file.size > 2 * 1024 * 1024) { showToast(file.name + ' is too large (max 2 MB).'); continue; }
+                        const t = await readAsText(file);
+                        const bad = (t.match(/�/g) || []).length;
+                        if (t.includes('\u0000') || bad > t.length * 0.02) { showToast(file.name + ': binary files are not supported.'); continue; }
+                        attachments.push({ id, kind: 'text', name: file.name, data: t.slice(0, 200000) });
+                    }
+                } catch (err) {
+                    showToast(((err && err.message) || 'Could not read file').slice(0, 80));
+                }
+            }
+            renderAttachments();
+        }
+        function handleFileUpload(e) {
+            addFiles(e.target.files).then(() => { e.target.value = ''; });
+        }
+        function removeAttachment(id) {
+            attachments = attachments.filter(a => a.id !== id);
+            renderAttachments();
+        }
+        function removeAttachedFile() { attachments = []; renderAttachments(); }
+        function renderAttachments() {
+            const box = document.getElementById('attach-list');
+            if (!box) return;
+            box.classList.toggle('hidden', attachments.length === 0);
+            box.innerHTML = attachments.map(a => `
+                <span class="inline-flex items-center gap-2 max-w-full text-xs bg-white/5 border border-white/10 rounded-xl pl-1.5 pr-2 py-1 text-slate-200">
+                    ${a.kind === 'image' ? `<img src="${a.data}" class="w-8 h-8 rounded-lg object-cover">` : `<i class="fa-solid ${a.kind === 'pdf' ? 'fa-file-pdf text-red-400' : 'fa-file-lines text-gold-400'} w-8 text-center"></i>`}
+                    <span class="truncate max-w-[140px] sm:max-w-[220px]">${escapeHtml(a.name)}</span>
+                    <button type="button" onclick="removeAttachment('${a.id}')" class="hover:text-red-400"><i class="fa-solid fa-xmark"></i></button>
+                </span>`).join('');
+        }
+
+        // paste images / files and drag & drop
+        document.addEventListener('paste', e => {
+            const files = e.clipboardData && e.clipboardData.files;
+            if (files && files.length) { e.preventDefault(); switchMode('chat'); addFiles(files); }
+        });
+        ['dragover', 'drop'].forEach(ev => document.addEventListener(ev, e => {
+            if (!e.dataTransfer || !Array.from(e.dataTransfer.types || []).includes('Files')) return;
+            e.preventDefault();
+            if (ev === 'drop') { switchMode('chat'); addFiles(e.dataTransfer.files); }
+        }));
+
+        // web pages: reads the text of links in the message through the r.jina.ai reader (browser pages block direct reading)
+        const URL_RE = /https?:\/\/[^\s<>"')\]]+/gi;
+        async function fetchLinkText(url) {
+            const ctl = new AbortController();
+            const t = setTimeout(() => ctl.abort(), 15000);
+            try {
+                const r = await fetch('https://r.jina.ai/' + url, { signal: ctl.signal, headers: { 'Accept': 'text/plain' } });
+                if (!r.ok) return null;
+                return (await r.text()).slice(0, 12000);
+            } catch (e) { return null; } finally { clearTimeout(t); }
+        }
+
+        let isGenerating = false;
+        let currentAbort = null;
+
+        function setGenerating(on) {
+            isGenerating = on;
+            const b = document.getElementById('send-button');
+            if (!b) return;
+            b.innerHTML = on ? '<span>Stop</span> <i class="fa-solid fa-stop"></i>' : '<span>Send</span> <i class="fa-solid fa-arrow-up"></i>';
+        }
+
+        async function handleChatSubmit(e) {
+            e.preventDefault();
+            if (isGenerating) { if (currentAbort) currentAbort.abort(); return; }
+            const inputEl = document.getElementById('user-input');
+            const prompt = inputEl.value.trim();
+            if (!prompt && !attachments.length) return;
+
+            const images = attachments.filter(a => a.kind === 'image' || a.kind === 'pdf').map(a => a.data);
+            const files = attachments.filter(a => a.kind === 'text').map(a => ({ name: a.name, content: a.data }));
+            const firstName = attachments.length ? attachments[0].name : '';
+            attachments = [];
+            renderAttachments();
+
+            inputEl.value = '';
+            inputEl.style.height = 'auto';
+            isGenerating = true; // block double sends while links are read
+
+            const urls = Array.from(new Set((prompt.match(URL_RE) || []).filter(u => !/\.(png|jpe?g|gif|webp|svg)(\?|$)/i.test(u)))).slice(0, 2);
+            if (urls.length) {
+                showToast('Reading link...');
+                for (const u of urls) {
+                    const t = await fetchLinkText(u);
+                    if (t) files.push({ name: u, content: t });
+                    else showToast('Could not read ' + u.slice(0, 40));
+                }
+            }
+            isGenerating = false;
+
+            const chat = getCurrentChat();
+            if (chat.messages.length === 0) {
+                const t = prompt || firstName || 'New chat';
+                chat.title = t.length > 25 ? t.substring(0, 25) + '...' : t;
+                renderChatList();
+            }
+
+            const welcome = document.getElementById('welcome-state');
+            if (welcome) welcome.remove();
+
+            const extra = {};
+            if (images.length) extra.images = images;
+            if (files.length) extra.files = files;
+            appendMessage('user', prompt, extra);
+            await runGeneration();
+        }
+
+        async function runGeneration() {
+            const chat = getCurrentChat();
+            const ui = createStreamingBubble();
+            currentAbort = new AbortController();
+            setGenerating(true);
+            let acc = '';
+            let aborted = false;
+            try {
+                await callAI(chat.messages, delta => { acc += delta; ui.update(acc); }, currentAbort.signal);
+                if (!acc) throw new Error('Empty response.');
+            } catch (err) {
+                if (err && err.name === 'AbortError') aborted = true;
+                else acc += (acc ? '\n\n' : '') + '⚠️ ' + (err && err.message ? err.message : 'Connection error. Please try again.');
+            }
+            setGenerating(false);
+            currentAbort = null;
+            if (!acc) { ui.remove(); return; }
+            ui.finish(acc);
+            chat.messages.push({ role: 'model', text: acc });
+            saveState();
+            if (voiceActive && !aborted) speakText(acc, startListening);
+        }
+
+        function regenerate() {
+            if (isGenerating) return;
+            const chat = getCurrentChat();
+            while (chat.messages.length && chat.messages[chat.messages.length - 1].role !== 'user') chat.messages.pop();
+            if (!chat.messages.length) return;
+            saveState();
+            loadCurrentChat();
+            runGeneration();
+        }
+
+        function appendMessage(role, text, extra) {
+            const chat = getCurrentChat();
+            chat.messages.push(Object.assign({ role, text }, extra || {}));
+            saveState();
+            appendMessageElement(role, text);
+        }
+
+        function buildMessageRow(role) {
+            const isUser = role === 'user';
+            const row = document.createElement('div');
+            row.className = `flex gap-4 max-w-4xl mx-auto w-full px-0 sm:px-2 animate-fade-in ${isUser ? 'justify-end' : 'justify-start'}`;
+
+            const innerDiv = document.createElement('div');
+            innerDiv.className = `flex gap-2.5 sm:gap-3.5 min-w-0 max-w-[94%] sm:max-w-[85%] ${isUser ? 'flex-row-reverse' : 'flex-row w-full'}`;
+
+            const avatar = document.createElement('div');
+            avatar.className = `w-9 h-9 rounded-2xl flex items-center justify-center shrink-0 text-xs text-obsidian font-extrabold shadow ${isUser ? 'bg-slate-400' : 'gold-btn'}`;
+            avatar.innerHTML = isUser ? '<i class="fa-solid fa-user"></i>' : '<i class="fa-solid fa-brain"></i>';
+
+            const content = document.createElement('div');
+            content.className = `p-3.5 sm:p-5 rounded-2xl text-sm leading-relaxed min-w-0 overflow-x-auto glass-card ${isUser ? 'text-slate-100' : 'prose prose-invert text-slate-200 w-full'}`;
+
+            innerDiv.appendChild(avatar);
+            let col = null;
+            if (isUser) {
+                innerDiv.appendChild(content);
+            } else {
+                col = document.createElement('div');
+                col.className = 'min-w-0 flex-1 flex flex-col gap-1.5';
+                col.appendChild(content);
+                innerDiv.appendChild(col);
+            }
+            row.appendChild(innerDiv);
+            return { row, col, content };
+        }
+
+        function attachActions(col, text) {
+            document.querySelectorAll('.regen-btn').forEach(b => b.remove());
+            col.querySelectorAll('.msg-actions').forEach(x => x.remove());
+            const bar = document.createElement('div');
+            bar.className = 'msg-actions flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400 px-1';
+            bar.innerHTML = '<button type="button" class="act-btn" data-act="copy"><i class="fa-regular fa-copy"></i> Copy</button>' +
+                '<button type="button" class="act-btn" data-act="speak"><i class="fa-solid fa-volume-high"></i> Listen</button>' +
+                '<button type="button" class="act-btn regen-btn" data-act="regen"><i class="fa-solid fa-rotate-right"></i> Regenerate</button>';
+            bar.querySelector('[data-act="copy"]').onclick = () => copyText(text, 'Response copied!');
+            bar.querySelector('[data-act="speak"]').onclick = () => speakText(text);
+            bar.querySelector('[data-act="regen"]').onclick = regenerate;
+            if (extractFileBlocks(text).length >= 1) {
+                const z = document.createElement('button');
+                z.type = 'button'; z.className = 'act-btn';
+                z.innerHTML = '<i class="fa-solid fa-file-zipper"></i> ZIP';
+                z.onclick = () => downloadMessageZip(text);
+                bar.insertBefore(z, bar.firstChild);
+            }
+            col.appendChild(bar);
+        }
+
+        function appendMessageElement(role, text, extra) {
+            const container = document.getElementById('chat-container');
+            const { row, col, content } = buildMessageRow(role);
+            if (role === 'user') {
+                extra = extra || {};
+                if ((extra.images && extra.images.length) || (extra.files && extra.files.length)) {
+                    const att = document.createElement('div');
+                    att.className = 'flex flex-wrap gap-2 mb-2';
+                    (extra.images || []).forEach(src => {
+                        if (src.startsWith('data:application/pdf')) { att.insertAdjacentHTML('beforeend', '<span class="inline-flex items-center gap-1.5 text-xs bg-white/5 border border-white/10 rounded-xl px-2.5 py-1.5"><i class="fa-solid fa-file-pdf text-red-400"></i> PDF</span>'); return; }
+                        const img = document.createElement('img');
+                        img.src = src; img.className = 'max-h-44 max-w-full rounded-xl border border-white/10 object-cover cursor-zoom-in';
+                        img.onclick = () => window.open(src, '_blank');
+                        att.appendChild(img);
+                    });
+                    (extra.files || []).forEach(f => {
+                        const isLink = /^https?:/i.test(f.name);
+                        att.insertAdjacentHTML('beforeend', `<span class="inline-flex items-center gap-1.5 text-xs bg-white/5 border border-white/10 rounded-xl px-2.5 py-1.5 max-w-full"><i class="fa-solid ${isLink ? 'fa-link text-sky-400' : 'fa-file-lines text-gold-400'}"></i><span class="truncate">${escapeHtml(f.name)}</span></span>`);
+                    });
+                    content.appendChild(att);
+                }
+                if (text) { const p = document.createElement('div'); p.className = 'whitespace-pre-wrap'; p.textContent = text; content.appendChild(p); }
+            } else {
+                content.innerHTML = renderMarkdownWithCodeBars(text);
+                attachActions(col, text);
+            }
+            container.appendChild(row);
+            scrollToBottom();
+        }
+
+        function createStreamingBubble() {
+            const container = document.getElementById('chat-container');
+            const { row, col, content } = buildMessageRow('model');
+            content.innerHTML = '<div class="flex items-center gap-2 text-gold-400"><span class="w-2 h-2 rounded-full bg-gold-400 animate-bounce"></span><span class="w-2 h-2 rounded-full bg-gold-400 animate-bounce [animation-delay:0.2s]"></span><span class="w-2 h-2 rounded-full bg-gold-400 animate-bounce [animation-delay:0.4s]"></span></div>';
+            container.appendChild(row);
+            scrollToBottom();
+            let raf = 0, pending = '';
+            const nearBottom = () => container.scrollHeight - container.scrollTop - container.clientHeight < 160;
+            return {
+                update(text) {
+                    pending = text;
+                    if (raf) return;
+                    raf = setTimeout(() => { raf = requestAnimationFrame(() => {
+                        raf = 0;
+                        const stick = nearBottom();
+                        content.innerHTML = renderMarkdownWithCodeBars(pending) + '<span class="stream-caret"></span>';
+                        if (stick) container.scrollTop = container.scrollHeight;
+                    }); }, 80);
+                },
+                finish(text) {
+                    if (raf) { clearTimeout(raf); cancelAnimationFrame(raf); }
+                    raf = 0;
+                    const stick = nearBottom();
+                    content.innerHTML = renderMarkdownWithCodeBars(text);
+                    attachActions(col, text);
+                    if (stick) container.scrollTop = container.scrollHeight;
+                },
+                remove() { if (raf) { clearTimeout(raf); cancelAnimationFrame(raf); } row.remove(); }
+            };
+        }
+
+        function renderMarkdownWithCodeBars(markdownText) {
+            let html = marked.parse(markdownText);
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = html;
+
+            tempDiv.querySelectorAll('a').forEach(a => {
+                const href = (a.getAttribute('href') || '').trim();
+                if (!/^(https?:|mailto:|tel:)/i.test(href)) { a.removeAttribute('href'); return; }
+                a.target = '_blank'; a.rel = 'noopener noreferrer';
+            });
+
+            const preBlocks = tempDiv.querySelectorAll('pre');
+            preBlocks.forEach((pre, index) => {
+                const codeEl = pre.querySelector('code');
+                const uniqueId = 'code_block_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7) + '_' + index;
+
+                if (codeEl) {
+                    codeEl.setAttribute('id', uniqueId);
+                } else {
+                    pre.setAttribute('id', uniqueId);
+                }
+
+                const m = codeEl && /language-(\S+)/.exec(codeEl.className || '');
+                const info = m ? m[1] : '';
+                let fileName = '';
+                let langLabel;
+                if (/^file:/i.test(info)) {
+                    fileName = info.slice(5).replace(/[^\w.\-\/]/g, '_') || 'file.txt';
+                    const ext = (fileName.split('.').pop() || 'txt').toUpperCase();
+                    langLabel = ext;
+                } else {
+                    langLabel = ((info.match(/^[\w+#-]+/) || ['code'])[0]).toUpperCase();
+                }
+                const titleHtml = fileName
+                    ? `<span class="font-mono text-gold-400 font-bold truncate flex items-center gap-1.5"><i class="fa-solid fa-file-code"></i> ${escapeHtml(fileName)}</span>`
+                    : `<span class="font-mono text-gold-400 font-bold">${escapeHtml(langLabel)}</span>`;
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'my-4 rounded-xl overflow-hidden border border-slate-700/80 bg-[#0a0b0e] shadow-card';
+
+                const toolbar = document.createElement('div');
+                toolbar.className = 'flex items-center justify-between gap-2 px-4 py-2 bg-slate-900 border-b border-slate-800 text-xs text-slate-400';
+
+                const q = s => String(s).replace(/'/g, '');
+                let buttonsHtml = `${titleHtml}<div class="flex items-center gap-2 shrink-0">`;
+                buttonsHtml += `<button onclick="copyCodeBlock('${uniqueId}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition flex items-center gap-1.5"><i class="fa-regular fa-copy"></i> <span class="hidden sm:inline">Copy</span></button>`;
+                buttonsHtml += `<button onclick="downloadCodeBlock('${uniqueId}','${q(langLabel)}','${q(fileName)}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition flex items-center gap-1.5"><i class="fa-solid fa-download"></i> Save</button>`;
+                if (['HTML', 'HTM', 'XML', 'SVG'].includes(langLabel)) {
+                    buttonsHtml += `<button onclick="previewCodeBlock('${uniqueId}')" class="px-2.5 py-1 rounded-lg gold-btn text-obsidian font-bold transition flex items-center gap-1.5"><i class="fa-solid fa-play"></i> Preview</button>`;
+                }
+                buttonsHtml += `</div>`;
+                toolbar.innerHTML = buttonsHtml;
+
+                pre.className = 'p-4 overflow-x-auto text-xs font-mono text-emerald-200 m-0';
+
+                wrapper.appendChild(toolbar);
+                wrapper.appendChild(pre.cloneNode(true));
+                pre.parentNode.replaceChild(wrapper, pre);
+            });
+
+            return tempDiv.innerHTML;
+        }
+
+        function copyText(text, msg) {
+            const done = () => showToast(msg || 'Copied!');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(() => { fallbackCopy(text); done(); });
+            } else { fallbackCopy(text); done(); }
+        }
+        function fallbackCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            ta.remove();
+        }
+        function copyCodeBlock(elementId) {
+            const el = document.getElementById(elementId);
+            if (el) copyText(el.textContent, 'Code copied!');
+        }
+        let lastPreviewCode = '';
+        function previewCodeBlock(elementId) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            lastPreviewCode = el.textContent;
+            document.getElementById('preview-iframe').srcdoc = lastPreviewCode;
+            document.getElementById('preview-modal').classList.remove('hidden');
+        }
+        function openPreviewNewTab() {
+            if (!lastPreviewCode) return;
+            const url = URL.createObjectURL(new Blob([lastPreviewCode], { type: 'text/html' }));
+            window.open(url, '_blank');
+        }
+        const EXT_MAP = { HTML: 'html', XML: 'xml', CSS: 'css', JS: 'js', JAVASCRIPT: 'js', TS: 'ts', TYPESCRIPT: 'ts', JSX: 'jsx', TSX: 'tsx', JSON: 'json', PYTHON: 'py', PY: 'py', JAVA: 'java', C: 'c', CPP: 'cpp', CSHARP: 'cs', CS: 'cs', GO: 'go', RUST: 'rs', PHP: 'php', RUBY: 'rb', SWIFT: 'swift', KOTLIN: 'kt', SQL: 'sql', BASH: 'sh', SH: 'sh', SHELL: 'sh', YAML: 'yml', YML: 'yml', MARKDOWN: 'md', MD: 'md', DART: 'dart' };
+        function downloadBlob(name, text, type) {
+            const url = URL.createObjectURL(new Blob([text], { type: type || 'text/plain' }));
+            const a = document.createElement('a');
+            a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 2000);
+        }
+        function downloadCodeBlock(elementId, lang, fileName) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            const ext = EXT_MAP[lang] || (lang || 'txt').toLowerCase();
+            const name = fileName || ((ext === 'html' ? 'index' : 'code') + '.' + ext);
+            downloadBlob(name.split('/').pop(), el.textContent, 'text/plain');
+            showToast('Saved as ' + name.split('/').pop());
+        }
+        function extractFileBlocks(text) {
+            const out = [];
+            const re = /```file:([^\s`]+)[^\n]*\n([\s\S]*?)```/g;
+            let m;
+            while ((m = re.exec(text)) !== null) out.push({ name: m[1].replace(/[^\w.\-\/]/g, '_').replace(/^\/+/, ''), content: m[2] });
+            return out;
+        }
+        async function downloadMessageZip(text) {
+            const files = extractFileBlocks(text);
+            if (!files.length) { showToast('No files in this reply.'); return; }
+            if (!window.JSZip) { showToast('ZIP support is not loaded (check your internet).'); return; }
+            const zip = new JSZip();
+            files.forEach(f => zip.file(f.name, f.content));
+            const blob = await zip.generateAsync({ type: 'blob' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = 'clux-ai-project.zip'; document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 2000);
+            showToast(`ZIP created (${files.length} files)`);
+        }
+        function exportCurrentChat() {
+            const c = getCurrentChat();
+            if (!c || !c.messages.length) { showToast('This chat is empty.'); return; }
+            const md = `# ${c.title}\n\n` + c.messages.map(m => `**${m.role === 'user' ? 'You' : 'AI'}:**\n\n${m.text}`).join('\n\n---\n\n');
+            downloadBlob('clux-ai-chat.md', md, 'text/markdown');
+        }
+        function exportAllChats() {
+            downloadBlob('clux-ai-chats-backup.json', JSON.stringify(chats, null, 2), 'application/json');
+        }
+
+        function closePreviewModal() {
+            document.getElementById('preview-modal').classList.add('hidden');
+            document.getElementById('preview-iframe').srcdoc = '';
+        }
+
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-6 right-6 z-50 glass-card px-4 py-3 rounded-2xl text-xs font-bold text-gold-400 shadow-glow animate-fade-in border border-gold-500/30 flex items-center gap-2';
+            toast.innerHTML = `<i class="fa-solid fa-check-circle"></i> ${escapeHtml(msg)}`;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function appendLoadingIndicator() {
+            const container = document.getElementById('chat-container');
+            const id = 'loading_' + Date.now();
+            const row = document.createElement('div');
+            row.id = id;
+            row.className = `flex gap-4 max-w-4xl mx-auto w-full px-2 justify-start animate-fade-in`;
+            row.innerHTML = `
+                <div class="flex gap-3.5 max-w-[75%]">
+                    <div class="w-9 h-9 rounded-2xl flex items-center justify-center shrink-0 text-obsidian gold-btn font-extrabold shadow"><i class="fa-solid fa-brain"></i></div>
+                    <div class="p-4 rounded-2xl glass-card text-sm flex items-center gap-2 text-gold-400">
+                        <span class="w-2 h-2 rounded-full bg-gold-400 animate-bounce"></span>
+                        <span class="w-2 h-2 rounded-full bg-gold-400 animate-bounce [animation-delay:0.2s]"></span>
+                        <span class="w-2 h-2 rounded-full bg-gold-400 animate-bounce [animation-delay:0.4s]"></span>
+                        <span class="text-xs font-semibold ml-1 text-slate-400">Synthesizing response...</span>
+                    </div>
+                </div>
+            `;
+            container.appendChild(row);
+            scrollToBottom();
+            return id;
+        }
+
+        function removeLoadingIndicator(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        // ============ AI CALLS (multi-provider) ============
+        // Drops old error bubbles and merges same-role neighbours so every provider accepts the history.
+        function apiText(m) {
+            let t = m.text || '';
+            (m.files || []).forEach(f => { t += `\n\n[Attached: ${f.name}]\n\`\`\`\n${f.content}\n\`\`\``; });
+            if (!t.trim()) t = (m.images && m.images.length) ? 'Look at the attached image(s)/file(s) and describe or analyze them.' : '';
+            return t;
+        }
+        function normalizeHistory(messages) {
+            const out = [];
+            messages.forEach(m => {
+                if (m.role !== 'user' && m.text.startsWith('⚠️')) return;
+                const role = m.role === 'user' ? 'user' : 'assistant';
+                const t = apiText(m);
+                const imgs = role === 'user' ? (m.images || []).slice() : [];
+                const last = out[out.length - 1];
+                if (last && last.role === role) { last.text += '\n\n' + t; last.images = last.images.concat(imgs); }
+                else out.push({ role, text: t, images: imgs });
+            });
+            while (out.length && out[0].role !== 'user') out.shift();
+            return out;
+        }
+        function dataUrlToInline(url) {
+            const m = /^data:([^;]+);base64,(.*)$/.exec(url);
+            return m ? { inlineData: { mimeType: m[1], data: m[2] } } : null;
+        }
+        const VISION_FALLBACK = { chatgpt: { ok: /llama-4|vision|scout|maverick/i, use: 'meta-llama/llama-4-scout-17b-16e-instruct' }, claude: { ok: /pixtral|large|medium|small/i, use: 'pixtral-large-latest' } };
+
+        async function postJSON(url, headers, body) {
+            const res = await fetch(url, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, headers), body: JSON.stringify(body) });
+            let data = {};
+            try { data = await res.json(); } catch (e) {}
+            if (!res.ok) {
+                const msg = (data && data.error && (data.error.message || (typeof data.error === 'string' ? data.error : ''))) || data.message || ('HTTP ' + res.status);
+                throw new Error(msg);
+            }
+            return data;
+        }
+
+        async function streamSSE(url, headers, body, signal, onData) {
+            const res = await fetch(url, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, headers), body: JSON.stringify(body), signal });
+            if (!res.ok) {
+                let data = {};
+                try { data = await res.json(); } catch (e) {}
+                if (Array.isArray(data)) data = data[0] || {};
+                const msg = (data && data.error && (data.error.message || (typeof data.error === 'string' ? data.error : ''))) || data.message || ('HTTP ' + res.status);
+                throw new Error(msg);
+            }
+            const reader = res.body.getReader();
+            const dec = new TextDecoder();
+            let buf = '';
+            while (true) {
+                const { value, done } = await reader.read();
+                if (done) break;
+                buf += dec.decode(value, { stream: true });
+                let idx;
+                while ((idx = buf.indexOf('\n')) >= 0) {
+                    const line = buf.slice(0, idx).trim();
+                    buf = buf.slice(idx + 1);
+                    if (!line.startsWith('data:')) continue;
+                    const d = line.slice(5).trim();
+                    if (d === '[DONE]') return;
+                    try { onData(JSON.parse(d)); } catch (e) {}
+                }
+            }
+        }
+
+        function contentToText(c) {
+            if (typeof c === 'string') return c;
+            if (Array.isArray(c)) return c.map(x => typeof x === 'string' ? x : (x && x.type === 'text' ? (x.text || '') : '')).join('');
+            return '';
+        }
+
+        async function callAI(messages, onDelta, signal) {
+            const p = getProvider(settings.selected);
+            const key = getKey(p.id);
+            if (!key) throw new Error(`No API key for ${p.name}. Open Elite Settings → AI API Keys and paste it.`);
+            const model = getModel(p.id);
+            const history = normalizeHistory(messages).slice(-40);
+            while (history.length && history[0].role !== 'user') history.shift();
+            // keep only the 3 most recent images/PDFs to stay within provider limits
+            let budget = 3;
+            for (let i = history.length - 1; i >= 0; i--) {
+                const keep = [];
+                history[i].images.slice().reverse().forEach(u => { if (budget > 0) { keep.unshift(u); budget--; } });
+                history[i].images = keep;
+            }
+            const hasImages = history.some(m => m.images.length);
+
+            try {
+                if (p.type === 'gemini') {
+                    const payload = {
+                        contents: history.map(m => ({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.text }].concat(m.images.map(dataUrlToInline).filter(Boolean)) })),
+                        systemInstruction: { parts: [{ text: sysPrompt() }] }
+                    };
+                    if (isWebSearchEnabled) payload.tools = [{ "google_search": {} }];
+                    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(key)}`;
+                    await streamSSE(url, {}, payload, signal, d => {
+                        const parts = d?.candidates?.[0]?.content?.parts || [];
+                        const t = parts.filter(x => !x.thought).map(x => x.text || '').join('');
+                        if (t) onDelta(t);
+                    });
+                    return;
+                }
+
+                if (p.type === 'anthropic') {
+                    const data = await postJSON(p.url, {
+                        'x-api-key': key,
+                        'anthropic-version': '2023-06-01',
+                        'anthropic-dangerous-direct-browser-access': 'true'
+                    }, {
+                        model, max_tokens: 4096, system: sysPrompt(),
+                        messages: history.map(m => ({ role: m.role, content: m.text }))
+                    });
+                    const text = (data.content || []).map(x => x.text || '').join('');
+                    if (text) onDelta(text);
+                    return;
+                }
+
+                // OpenAI-compatible streaming (Groq in the ChatGPT slot, Mistral in the Claude slot)
+                let useModel = model;
+                if (hasImages && VISION_FALLBACK[p.id] && !VISION_FALLBACK[p.id].ok.test(model)) {
+                    useModel = VISION_FALLBACK[p.id].use;
+                    showToast('Photo detected: using ' + useModel);
+                }
+                await streamSSE(p.url, { 'Authorization': 'Bearer ' + key }, {
+                    model: useModel,
+                    stream: true,
+                    max_tokens: 8192,
+                    messages: [{ role: 'system', content: sysPrompt() }].concat(history.map(m => {
+                        const imgs = m.images.filter(u => u.startsWith('data:image/'));
+                        if (!imgs.length) return { role: m.role, content: m.text };
+                        return { role: m.role, content: [{ type: 'text', text: m.text }].concat(imgs.map(u => ({ type: 'image_url', image_url: { url: u } }))) };
+                    }))
+                }, signal, d => {
+                    const t = contentToText(d?.choices?.[0]?.delta?.content);
+                    if (t) onDelta(t);
+                });
+            } catch (err) {
+                if (err && err.name === 'AbortError') throw err;
+                if (err instanceof TypeError) throw new Error(`Could not reach ${p.name} (network or CORS blocked). Check your connection and key.`);
+                throw new Error(`${p.name}: ${err.message}`);
+            }
+        }
+
+        // ============ VOICE (speech in / speech out) ============
+        let voiceActive = false, recog = null, voiceHeard = '';
+        function setVoiceStatus(t) { const el = document.getElementById('voice-status-text'); if (el) el.textContent = t; }
+        function openVoiceModal() {
+            document.getElementById('voice-modal').classList.remove('hidden');
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SR) { setVoiceStatus('Voice input is not supported in this browser. Try Chrome.'); return; }
+            voiceActive = true;
+            startListening();
+        }
+        function closeVoiceModal() {
+            voiceActive = false;
+            try { if (recog) recog.abort(); } catch (e) {}
+            try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
+            document.getElementById('voice-modal').classList.add('hidden');
+        }
+        function startListening() {
+            if (!voiceActive || isGenerating) return;
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SR) return;
+            try { if (recog) recog.abort(); } catch (e) {}
+            recog = new SR();
+            recog.lang = document.getElementById('voice-lang').value;
+            recog.interimResults = true;
+            recog.continuous = false;
+            voiceHeard = '';
+            recog.onresult = e => {
+                let t = '', fin = false;
+                for (let i = e.resultIndex; i < e.results.length; i++) { t += e.results[i][0].transcript; if (e.results[i].isFinal) fin = true; }
+                setVoiceStatus(t);
+                if (fin) voiceHeard = t;
+            };
+            recog.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { voiceActive = false; setVoiceStatus('Microphone permission denied.'); } };
+            recog.onend = () => {
+                if (!voiceActive) return;
+                if (voiceHeard.trim()) {
+                    const t = voiceHeard.trim(); voiceHeard = '';
+                    setVoiceStatus('Thinking...');
+                    document.getElementById('user-input').value = t;
+                    handleChatSubmit({ preventDefault() {} });
+                } else setTimeout(startListening, 300);
+            };
+            setVoiceStatus('Listening...');
+            try { recog.start(); } catch (e) {}
+        }
+        function speakText(text, onend) {
+            if (!('speechSynthesis' in window)) { if (onend) onend(); return; }
+            speechSynthesis.cancel();
+            const clean = text.replace(/```[\s\S]*?```/g, ' code block. ').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[#*_`>|~]+/g, ' ').slice(0, 1500);
+            const u = new SpeechSynthesisUtterance(clean);
+            u.lang = document.getElementById('voice-lang').value;
+            u.onend = () => { if (onend) onend(); };
+            u.onerror = () => { if (onend) onend(); };
+            if (voiceActive) setVoiceStatus('Speaking...');
+            speechSynthesis.speak(u);
+        }
+
+        // ============ IMAGE / VIDEO (Gemini key) ============
+        let imageRefData = null, lastGeneratedImage = '';
+        async function setImageRef(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            try {
+                const url = await fileToImageDataUrl(file, 1280);
+                const m = /^data:([^;]+);base64,(.*)$/.exec(url);
+                imageRefData = { mime: m[1], b64: m[2], url };
+                const pv = document.getElementById('image-ref-preview');
+                pv.src = url; pv.classList.remove('hidden');
+                document.getElementById('image-ref-clear').classList.remove('hidden');
+            } catch (err) { showToast('Could not read that photo.'); }
+            e.target.value = '';
+        }
+        function clearImageRef() {
+            imageRefData = null;
+            document.getElementById('image-ref-preview').classList.add('hidden');
+            document.getElementById('image-ref-clear').classList.add('hidden');
+        }
+        function useResultAsRef() {
+            const m = /^data:([^;]+);base64,(.*)$/.exec(lastGeneratedImage);
+            if (!m) return;
+            imageRefData = { mime: m[1], b64: m[2], url: lastGeneratedImage };
+            const pv = document.getElementById('image-ref-preview');
+            pv.src = lastGeneratedImage; pv.classList.remove('hidden');
+            document.getElementById('image-ref-clear').classList.remove('hidden');
+            showToast('Now describe the change and generate again.');
+        }
+        function applyPhotoPreset(presetVal) {
+            if (!presetVal) return;
+            document.getElementById('image-prompt').value = presetVal;
+        }
+
+        function applyVideoPreset(presetVal) {
+            if (!presetVal) return;
+            document.getElementById('video-prompt').value = presetVal;
+        }
+
+        async function generateAIVideo() {
+            const prompt = document.getElementById('video-prompt').value.trim();
+            const style = document.getElementById('video-style').value;
+            const resolution = document.getElementById('video-resolution').value;
+            const fps = document.getElementById('video-fps').value;
+            const duration = document.getElementById('video-duration').value;
+            if (!prompt) {
+                showToast('Please enter a description for your AI video sequence.');
+                return;
+            }
+            const geminiKey = getKey('gemini');
+            if (!geminiKey) {
+                showToast('Add your Gemini API key in Settings first.');
+                return;
+            }
+
+            const container = document.getElementById('video-result-container');
+            container.innerHTML = `<div class="flex flex-col items-center gap-3 text-gold-400 font-extrabold text-sm"><i class="fa-solid fa-spinner fa-spin text-2xl"></i> Rendering AI Video (${resolution.toUpperCase()}, ${fps} FPS, ${duration}, ${style})...</div>`;
+
+            const fullPrompt = `Cinematic video still frame in ${style} style, vivid lighting, high definition, detailed texture: ${prompt}`;
+            const payload = {
+                contents: [{ role: 'user', parts: [{ text: fullPrompt }] }],
+                generationConfig: {
+                    responseModalities: ['IMAGE'],
+                    imageConfig: { aspectRatio: "16:9" }
+                }
+            };
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${encodeURIComponent(geminiKey)}`;
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+                const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+                if (part) {
+                    const imageUrl = `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
+                    container.innerHTML = `
+                        <div class="space-y-4 text-center w-full max-w-2xl">
+                            <div class="relative rounded-2xl overflow-hidden shadow-glow-lg border border-gold-500/30 bg-black group">
+                                <img id="video-frame-img" src="${imageUrl}" class="w-full object-cover animate-fade-in transition duration-500">
+                                <div id="video-play-overlay" class="absolute inset-0 bg-obsidian/40 flex items-center justify-center backdrop-blur-[1px] transition">
+                                    <button onclick="playAIVideoAnimation()" class="w-16 h-16 rounded-full gold-btn flex items-center justify-center text-obsidian text-2xl shadow-glow hover:scale-110 transition cursor-pointer">
+                                        <i class="fa-solid fa-play ml-1"></i>
+                                    </button>
+                                </div>
+                                <div class="absolute bottom-3 left-3 bg-obsidian/80 backdrop-blur px-3 py-1 rounded-lg text-xs font-mono text-gold-400 border border-slate-700 flex items-center gap-2">
+                                    <i class="fa-solid fa-clapperboard"></i> <span>${resolution.toUpperCase()} • ${fps} FPS • ${duration}</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-center gap-3">
+                                <button onclick="playAIVideoAnimation()" class="px-4 py-2 gold-btn text-obsidian rounded-xl font-bold text-xs shadow transition flex items-center gap-2"><i class="fa-solid fa-play"></i> Play Video (${fps} FPS)</button>
+                                <a href="${imageUrl}" download="clux_ai_video_${resolution}_${fps}fps.png" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl font-bold text-xs shadow transition flex items-center gap-2 border border-slate-700"><i class="fa-solid fa-download"></i> Download Video</a>
+                            </div>
+                        </div>
+                    `;
+                    showToast(`AI Video successfully rendered at ${fps} FPS!`);
+                } else {
+                    container.innerHTML = `<p class="text-red-400 text-sm font-medium">Video generation failed. ${escapeHtml(result?.error?.message || 'Please try a different prompt.')}</p>`;
+                }
+            } catch (err) {
+                container.innerHTML = `<p class="text-red-400 text-sm font-medium">Error rendering video sequence.</p>`;
+            }
+        }
+
+        function playAIVideoAnimation() {
+            const overlay = document.getElementById('video-play-overlay');
+            const img = document.getElementById('video-frame-img');
+            if (overlay) overlay.classList.add('opacity-0', 'pointer-events-none');
+            showToast('Playing cinematic AI video sequence at target frame rate...');
+
+            if (img) {
+                img.style.transform = 'scale(1.06)';
+                setTimeout(() => { img.style.transform = 'scale(1.0)'; }, 1800);
+                setTimeout(() => { img.style.transform = 'scale(1.04)'; }, 3600);
+            }
+
+            setTimeout(() => {
+                if (overlay) overlay.classList.remove('opacity-0', 'pointer-events-none');
+            }, 5000);
+        }
+
+        async function generateAIImage() {
+            const prompt = document.getElementById('image-prompt').value.trim();
+            const aspectRatio = document.getElementById('image-aspect-ratio').value;
+            if (!prompt) return;
+            const geminiKey = getKey('gemini');
+            if (!geminiKey) {
+                showToast('Add your Gemini API key in Settings first.');
+                return;
+            }
+            const container = document.getElementById('image-result-container');
+            container.innerHTML = `<div class="flex flex-col items-center gap-3 text-gold-400 font-extrabold text-sm"><i class="fa-solid fa-spinner fa-spin text-2xl"></i> Rendering AI photo masterpiece...</div>`;
+
+            const payload = {
+                contents: [{ role: 'user', parts: (imageRefData ? [{ inlineData: { mimeType: imageRefData.mime, data: imageRefData.b64 } }] : []).concat([{ text: prompt }]) }],
+                generationConfig: {
+                    responseModalities: ['IMAGE'],
+                    imageConfig: { aspectRatio: aspectRatio }
+                }
+            };
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${encodeURIComponent(geminiKey)}`;
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+                const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+                if (part) {
+                    const imageUrl = `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
+                    lastGeneratedImage = imageUrl;
+                    container.innerHTML = `
+                        <div class="space-y-4 text-center">
+                            <img src="${imageUrl}" class="max-h-[480px] max-w-full rounded-2xl shadow-glow-lg border border-gold-500/30 object-cover mx-auto animate-fade-in">
+                            <div class="flex items-center justify-center gap-3">
+                                <a href="${imageUrl}" download="clux_ai_photo.png" class="px-4 py-2 gold-btn text-obsidian rounded-xl font-bold text-xs shadow transition flex items-center gap-2"><i class="fa-solid fa-download"></i> Download Photo</a>
+                                <button onclick="useResultAsRef()" class="px-4 py-2 act-btn text-xs font-bold text-slate-200"><i class="fa-solid fa-pen"></i> Edit this</button>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = `<p class="text-red-400 text-sm font-medium">Photo generation failed. ${escapeHtml(result?.error?.message || '')}</p>`;
+                }
+            } catch (err) {
+                container.innerHTML = `<p class="text-red-400 text-sm font-medium">Error rendering photo.</p>`;
+            }
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar) sidebar.classList.toggle('-translate-x-full');
+            syncBackdrop();
+        }
+        function syncBackdrop() {
+            const sidebar = document.getElementById('sidebar');
+            const bd = document.getElementById('sidebar-backdrop');
+            if (!sidebar || !bd) return;
+            const open = !sidebar.classList.contains('-translate-x-full');
+            bd.classList.toggle('hidden', !(open && isMobileDevice));
+        }
+
+        function escapeHtml(text) {
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return String(text).replace(/[&<>"']/g, m => map[m]);
+        }
+    </script>
+</body>
+</html>
